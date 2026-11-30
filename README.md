@@ -360,8 +360,8 @@ the Keyfactor Command Portal
 
    | Name | Display Name | Description | Type | Default Value/Options | Required |
    | ---- | ------------ | ---- | --------------------- | -------- | ----------- |
-   | AliasFormat | Alias Format | Select EnteredValue if you wish to use the alias entered when scheduling a ManagementAdd job.  Select one of the other values to ignore the entered alias value and format the alias based on attributes of the certificate itself. | Bool | EnteredValue,Thumbprint,SerialNumber,CN-Thumbprint,CN-SerialNumber | ✅ Checked |
-   | PrimaryNodeOnlineRequired | Primary Node Online Required | Select the format for auto generated aliases when adding new certificates. | MultipleChoice | CN,Thumbprint,SerialNumber,CN-Thumbprint,CN-SerialNumber | ✅ Checked |
+   | AliasFormat | Alias Format | Select EnteredValue if you wish to use the alias entered when scheduling a ManagementAdd job.  Select one of the other values to ignore the entered alias value and format the alias based on attributes of the certificate itself. | MultipleChoice | EnteredValue,Thumbprint,SerialNumber,CN-Thumbprint,CN-SerialNumber | ✅ Checked |
+   | PrimaryNodeOnlineRequired | Primary Node Online Required | Select this if you wish to stop the orchestrator from adding, replacing or renewing certificates on nodes that are inactive. If this is not selected, adding, replacing and renewing certificates on inactive nodes will be allowed. If you choose not to add this custom field, the default value of False will be assumed. | Bool |  | ✅ Checked |
    | PrimaryNode | Primary Node | Only required (and shown) if Primary Node Online Required is added and selected.  Enter the Host Name of the F5 device that acts as the primary node in a highly available F5 implementation. Please note that this value IS case sensitive. | String |  | ✅ Checked |
    | PrimaryNodeCheckRetryWaitSecs | Primary Node Check Retry Wait Seconds | Enter the number of seconds to wait between attempts to add/replace/renew a certificate if the node is inactive. | String | 120 | ✅ Checked |
    | PrimaryNodeCheckRetryMax | Primary Node Check Retry Maximum | Enter the number of times a Management-Add job will attempt to add/replace/renew a certificate if the node is inactive before failing. | String | 3 | ✅ Checked |
@@ -384,7 +384,7 @@ the Keyfactor Command Portal
 
 
    ###### Primary Node Online Required
-   Select the format for auto generated aliases when adding new certificates.
+   Select this if you wish to stop the orchestrator from adding, replacing or renewing certificates on nodes that are inactive. If this is not selected, adding, replacing and renewing certificates on inactive nodes will be allowed. If you choose not to add this custom field, the default value of False will be assumed.
 
    ![F5-PF-REST Custom Field - PrimaryNodeOnlineRequired](docsource/images/F5-PF-REST-custom-field-PrimaryNodeOnlineRequired-dialog.svg)
    ![F5-PF-REST Custom Field - PrimaryNodeOnlineRequired](docsource/images/F5-PF-REST-custom-field-PrimaryNodeOnlineRequired-validation-options-dialog.svg)
@@ -975,7 +975,7 @@ Please refer to the **Universal Orchestrator (remote)** usage section ([PAM prov
    | Store Password | Check "No Password" if you wish the private key of any added certificate to be set to Key Security Type "Normal". Enter a value (either a password or pointer to an installed PAM provider key for the password) to be used to encrypt the private key of any added certificate for Key Security Type of "Password". |
    | Orchestrator | Select an approved orchestrator capable of managing `F5-PF-REST` certificates. Specifically, one with the `F5-PF-REST` capability. |
    | AliasFormat | Select EnteredValue if you wish to use the alias entered when scheduling a ManagementAdd job.  Select one of the other values to ignore the entered alias value and format the alias based on attributes of the certificate itself. |
-   | PrimaryNodeOnlineRequired | Select the format for auto generated aliases when adding new certificates. |
+   | PrimaryNodeOnlineRequired | Select this if you wish to stop the orchestrator from adding, replacing or renewing certificates on nodes that are inactive. If this is not selected, adding, replacing and renewing certificates on inactive nodes will be allowed. If you choose not to add this custom field, the default value of False will be assumed. |
    | PrimaryNode | Only required (and shown) if Primary Node Online Required is added and selected.  Enter the Host Name of the F5 device that acts as the primary node in a highly available F5 implementation. Please note that this value IS case sensitive. |
    | PrimaryNodeCheckRetryWaitSecs | Enter the number of seconds to wait between attempts to add/replace/renew a certificate if the node is inactive. |
    | PrimaryNodeCheckRetryMax | Enter the number of times a Management-Add job will attempt to add/replace/renew a certificate if the node is inactive before failing. |
@@ -1010,7 +1010,7 @@ Please refer to the **Universal Orchestrator (remote)** usage section ([PAM prov
    | Store Password | Check "No Password" if you wish the private key of any added certificate to be set to Key Security Type "Normal". Enter a value (either a password or pointer to an installed PAM provider key for the password) to be used to encrypt the private key of any added certificate for Key Security Type of "Password". |
    | Orchestrator | Select an approved orchestrator capable of managing `F5-PF-REST` certificates. Specifically, one with the `F5-PF-REST` capability. |
    | Properties.AliasFormat | Select EnteredValue if you wish to use the alias entered when scheduling a ManagementAdd job.  Select one of the other values to ignore the entered alias value and format the alias based on attributes of the certificate itself. |
-   | Properties.PrimaryNodeOnlineRequired | Select the format for auto generated aliases when adding new certificates. |
+   | Properties.PrimaryNodeOnlineRequired | Select this if you wish to stop the orchestrator from adding, replacing or renewing certificates on nodes that are inactive. If this is not selected, adding, replacing and renewing certificates on inactive nodes will be allowed. If you choose not to add this custom field, the default value of False will be assumed. |
    | Properties.PrimaryNode | Only required (and shown) if Primary Node Online Required is added and selected.  Enter the Host Name of the F5 device that acts as the primary node in a highly available F5 implementation. Please note that this value IS case sensitive. |
    | Properties.PrimaryNodeCheckRetryWaitSecs | Enter the number of seconds to wait between attempts to add/replace/renew a certificate if the node is inactive. |
    | Properties.PrimaryNodeCheckRetryMax | Enter the number of times a Management-Add job will attempt to add/replace/renew a certificate if the node is inactive before failing. |

@@ -1,3 +1,6 @@
+v2.1.2
+- Bug Fix: For F5-PF-REST store type, fix PrimaryNodeOnlineRequired and AliasFormat custom field definitions
+
 v2.1.1
 - Bug Fix: For F5-PF-REST store type, remove incorrect DependsOn property values referencing incorrect field.  This was causing kfutil to fail when attempting to create a new F5-PF-REST store type certificate store.
 

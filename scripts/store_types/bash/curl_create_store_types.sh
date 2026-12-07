@@ -204,7 +204,7 @@ curl -s -X POST "https://${KEYFACTOR_HOSTNAME}/${KEYFACTOR_API_PATH}/Certificate
     {
       "Name": "AliasFormat",
       "DisplayName": "Alias Format",
-      "Type": "Bool",
+      "Type": "MultipleChoice",
       "DependsOn": "",
       "DefaultValue": "EnteredValue,Thumbprint,SerialNumber,CN-Thumbprint,CN-SerialNumber",
       "Required": true,
@@ -213,11 +213,11 @@ curl -s -X POST "https://${KEYFACTOR_HOSTNAME}/${KEYFACTOR_API_PATH}/Certificate
     {
       "Name": "PrimaryNodeOnlineRequired",
       "DisplayName": "Primary Node Online Required",
-      "Type": "MultipleChoice",
-      "DefaultValue": "CN,Thumbprint,SerialNumber,CN-Thumbprint,CN-SerialNumber",
+      "Type": "Bool",
       "DependsOn": "",
+      "DefaultValue": "",
       "Required": true,
-      "Description": "Select the format for auto generated aliases when adding new certificates."
+      "Description": "Select this if you wish to stop the orchestrator from adding, replacing or renewing certificates on nodes that are inactive. If this is not selected, adding, replacing and renewing certificates on inactive nodes will be allowed. If you choose not to add this custom field, the default value of False will be assumed."
     },
     {
       "Name": "PrimaryNode",
